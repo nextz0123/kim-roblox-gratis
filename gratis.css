@@ -61,3 +61,6 @@ details[open]>summary:after{content:"−"}
 .types input{inset:0 auto auto 0;margin:0;padding:0}
 .types{position:relative}
 @media(max-width:590px){.types{flex-wrap:wrap;justify-content:center;border-radius:20px}}
+.items .catalog-card>.cover{height:155px;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 100%,#24232e,#131319);color:#dadbe5}
+.items .cover strong{font-size:18px;letter-spacing:-.04em}
+.items .cover small{margin-top:4px}
