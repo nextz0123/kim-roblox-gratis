@@ -64,3 +64,4 @@ details[open]>summary:after{content:"−"}
 .items .catalog-card>.cover{height:155px;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 100%,#24232e,#131319);color:#dadbe5}
 .items .cover strong{font-size:18px;letter-spacing:-.04em}
 .items .cover small{margin-top:4px}
+@media(max-width:390px){.freebies .top nav a.tab,.freebies .top nav a.tab.on{padding-inline:1vw;font-size:10px}.freebies header.top nav{gap:0;padding:2px}.freebies .top nav #home{padding-inline:3px}}
