@@ -5,7 +5,7 @@
  const isNew=item=>Date.now()-item.firstSeen*1000<14*86400000
  const norm=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
  let list=[],limit=48,images=[],slide=0
- const local='data/builtbybit.json'
+ const local='data/builtbybit.json?v=2'
  const raw='https://raw.githubusercontent.com/nextz0123/kim-roblox-gratis/main/data/builtbybit.json'
  async function read(url){
   const res=await fetch(url,{signal:AbortSignal.timeout(6000)})
@@ -69,7 +69,7 @@
   category.replaceChildren(new Option('Todas as categorias',''))
   for(const label of [...new Set(list.map(item=>item.category))].sort((a,b)=>a.localeCompare(b)))category.add(new Option(label,label))
   if([...category.options].some(option=>option.value===current))category.value=current
-  $('#source').textContent=data.source==='api'?'Importado da API do BuiltByBit. Confirma a licença no anúncio original.':'Seleção inicial. As prévias oficiais aparecem após a primeira importação da API.'
+  $('#source').textContent=data.source==='api'?'Importado da API do BuiltByBit. Confirma a licença no anúncio original.':'Seleção inicial com capas dos anúncios disponíveis.'
   render()
  }
  field.oninput=category.onchange=()=>{limit=48;render()}
