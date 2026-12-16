@@ -1,0 +1,35 @@
+name: Sincronizar BuiltByBit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 5 * * 2,5'
+permissions:
+  contents: write
+concurrency:
+  group: builtbybit-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Importar catálogo Roblox
+        env:
+          BUILTBYBIT_API_TOKEN: ${{ secrets.BUILTBYBIT_API_TOKEN }}
+        run: |
+          if [ -z "$BUILTBYBIT_API_TOKEN" ]; then
+            echo "Configure o segredo BUILTBYBIT_API_TOKEN para ativar a sincronização."
+            exit 0
+          fi
+          python3 tools/sync_builtbybit.py
+      - name: Publicar dados do catálogo
+        run: |
+          git add data/builtbybit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza recursos gratuitos do BuiltByBit"
+          git push origin HEAD:main

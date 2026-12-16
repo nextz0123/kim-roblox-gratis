@@ -1,0 +1,29 @@
+.bbb main{width:min(1120px,94%);padding:0 12px 64px}
+.bbb-intro{padding:42px 0 18px}
+.bbb-intro h1{font-size:clamp(35px,6vw,65px);letter-spacing:-.06em;margin:12px 0;line-height:1.04}
+.bbb-intro h1 span{color:#a6f1c8}
+.bbb-intro p,#count{color:#b4bdce}
+.sources,.tools,.gallery-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sources a,.bbb :is(input,select,button){padding:10px 15px;border:1px solid #ffffff27;border-radius:14px;background:#161923;color:#edf2fa;font:inherit}
+.sources a[aria-current],.bbb #recent[aria-pressed=true]{color:#10251c;background:#a6f1c8}
+.tools input{flex:1 1 270px;min-width:0}
+.bbb button{cursor:pointer}
+.bbb #count{margin:12px 0 20px}
+.bbb .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(252px,100%),1fr));gap:16px}
+.bbb-card{display:flex;flex-direction:column;position:relative;padding:0!important;overflow:hidden;text-align:left;background:linear-gradient(180deg,#161825,#0c0e15)!important;box-shadow:inset 0 1px #ffffff12;min-width:0}
+.bbb-card:hover{border-color:#a6c5fc!important}
+.bbb-cover{width:100%;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#2d3856,#151824 75%);color:#bfcae4;font-size:14px}
+.bbb-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.bbb-card .badge{position:absolute;top:10px;right:10px;padding:5px 9px;border-radius:16px;background:#a6f1c8;color:#14251e;font:750 11px system-ui}
+.bbb-card h2{margin:8px 14px 14px;font:650 17px/1.35 system-ui}
+.bbb-card small{padding:12px 14px 0;color:#a8b9d1}
+.bbb-card .open-label{margin-top:auto;width:100%;padding:10px 14px;border-top:1px solid #ffffff14;color:#c5d9ff}
+#more{margin-top:20px}
+#preview{width:min(760px,94vw);max-height:92dvh;background:#10131d;color:#eef2fa;border:1px solid #ffffff27;border-radius:20px;padding:20px;box-sizing:border-box}
+#preview::backdrop{background:#000c}
+#preview figure{margin:12px 0}
+#preview img{display:block;width:100%;max-height:55dvh;object-fit:contain}
+#preview .close{float:right}
+#preview p{color:#b7c1d5}
+.gallery-controls{justify-content:center}
+.bbb :focus-visible{outline:2px solid #a6f1c8;outline-offset:3px}
